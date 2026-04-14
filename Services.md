@@ -1,0 +1,34 @@
+# Services
+
+Service fields can differ per municipality and permit. Check **Developer Tools -> Services** for the exact schema.
+
+## Available services
+
+- `city_visitor_parking.start_reservation`
+- `city_visitor_parking.update_reservation`
+- `city_visitor_parking.end_reservation`
+- `city_visitor_parking.add_favorite`
+- `city_visitor_parking.update_favorite`
+- `city_visitor_parking.remove_favorite`
+- `city_visitor_parking.list_reservations`
+- `city_visitor_parking.list_favorites`
+- `city_visitor_parking.get_status`
+- `city_visitor_parking.get_entry_info`
+
+## Routing with multiple entries
+
+All action services are routed by `device_id`, so each call targets exactly one configured entry.
+
+## Example: start reservation
+
+```yaml
+alias: Start visitor parking
+sequence:
+  - service: city_visitor_parking.start_reservation
+    data:
+      device_id: YOUR_DEVICE_ID
+      license_plate: YOUR_LICENSE_PLATE
+      start_time: "2026-03-26T10:00:00+00:00"
+      end_time: "2026-03-26T12:00:00+00:00"
+mode: single
+```
