@@ -13,15 +13,15 @@ Option 2:
 ## Skeleton automation
 
 ```yaml
-alias: End visitor parking when free
+alias: End visitor parking when it becomes free
 trigger:
   - platform: state
-    entity_id: sensor.YOUR_ZONE_AVAILABILITY_SENSOR
+    entity_id: sensor.YOUR_PAID_FREE_SENSOR
     to: free
 condition: []
 action:
-  - service: city_visitor_parking.list_reservations
+  - service: city_visitor_parking.end_reservation
     data:
-      device_id: YOUR_DEVICE_ID
+      license_plate: YOUR_LICENSE_PLATE
 mode: single
 ```

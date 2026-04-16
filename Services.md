@@ -32,3 +32,22 @@ sequence:
       end_time: "2026-03-26T12:00:00+00:00"
 mode: single
 ```
+
+## Example: end reservation
+
+```yaml
+alias: End visitor parking
+sequence:
+  - service: city_visitor_parking.end_reservation
+    data:
+      device_id: YOUR_DEVICE_ID
+      reservation_id: YOUR_RESERVATION_ID
+mode: single
+```
+
+## Service responses
+
+- `list_favorites` returns raw license plates.
+- `list_reservations` can return raw license plates and additional details when available.
+- `get_status` returns the current chargeable/free state plus effective and provider windows.
+- `get_entry_info` returns non-sensitive metadata about the configured permit.

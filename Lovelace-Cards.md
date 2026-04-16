@@ -11,6 +11,40 @@ type: custom:city-visitor-parking-card
 title: Visitor parking
 ```
 
+## Card modes
+
+The card supports two display modes, selectable in the visual editor or via YAML.
+
+### Start reservation
+
+Use this mode to fill in a permit, visitor name, licence plate, and time window, then start a reservation.
+
+![Card configuration – start reservation](screenshots/kaartconfiguratie-reservering-starten.png)
+
+The form before any reservation is active:
+
+![Reservation form – empty](screenshots/card-reservering-formulier-leeg.png)
+
+After submitting, the active reservation appears on the right:
+
+![One active reservation](screenshots/card-reservering-actief-een.png)
+
+Multiple permits can be used simultaneously — each reservation appears in the active list:
+
+![Two active reservations](screenshots/card-reservering-twee-actief.png)
+
+![Three active reservations](screenshots/card-reservering-drie-actief.png)
+
+A second visitor can be registered while a reservation is already running:
+
+![Second visitor being added](screenshots/card-reservering-tweede-bezoeker.png)
+
+### Active reservations
+
+Use this mode to show only the list of running reservations, without the booking form.
+
+![Card configuration – active reservations](screenshots/kaartconfiguratie-actieve-reserveringen.png)
+
 ## Common options
 
 - `title`

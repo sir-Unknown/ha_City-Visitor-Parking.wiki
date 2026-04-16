@@ -8,4 +8,5 @@
 - [Examples](Examples)
 - [Troubleshooting](Troubleshooting)
 - [Privacy](Privacy)
+- [Development](Development)
 - [Nederlands](Nederlands)
