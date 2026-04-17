@@ -34,6 +34,17 @@ Both tasks kill any running HA instance (SIGTERM, then SIGKILL after 2 s), clear
 
 **Tasks** are the quickest way to (re)start HA without a debugger. **Launch configurations** start HA under debugpy so breakpoints work in both the integration and the library.
 
+## Running tests locally
+
+From the `ha_City-Visitor-Parking` repository root, sync the test environment and run the integration test suite with:
+
+```bash
+uv sync --python 3.14.2 --group test --no-install-project
+PYTHONPATH=. uv run pytest tests/components/city_visitor_parking
+```
+
+The `PYTHONPATH=.` prefix is required so `custom_components` can be imported directly from the repository checkout.
+
 ## Releasing ha_City-Visitor-Parking
 
 ### 1) Prepare the change

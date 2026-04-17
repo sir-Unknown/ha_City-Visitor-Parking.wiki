@@ -1,12 +1,17 @@
-- [Home](Home)
-- [Installation](Installation)
-- [Configuration](Configuration)
-- [Options and entities](Options-and-Entities)
-- [Services](Services)
-- [Lovelace cards](Lovelace-Cards)
-- [Blueprints](Blueprints)
-- [Examples](Examples)
-- [Troubleshooting](Troubleshooting)
-- [Privacy](Privacy)
-- [Development](Development)
-- [Nederlands](Nederlands)
+### English
+
+- [Home](en/Home)
+- [Installation](en/Installation)
+- [Configuration](en/Configuration)
+- [Options and entities](en/Options-and-Entities)
+- [Services](en/Services)
+- [Lovelace cards](en/Lovelace-Cards)
+- [Blueprints](en/Blueprints)
+- [Examples](en/Examples)
+- [Troubleshooting](en/Troubleshooting)
+- [Privacy](en/Privacy)
+- [Development](en/Development)
+
+### Nederlands
+
+- [Home](nl/Home)
