@@ -21,6 +21,17 @@ uv sync --group dev
 
 If `gh` is not authenticated (e.g. after a fresh container), run the **"GitHub: Login"** task (Ctrl+Shift+P → "Run Task") to authenticate via the browser.
 
+## Demo providers
+
+The integration ships with three demo municipalities (Den Haag Demo, Eindhoven Demo, Groningen Demo) that return fixed data and require no real credentials. Enable them by adding the following to `configuration.yaml` before starting Home Assistant:
+
+```yaml
+city_visitor_parking:
+  demo: true
+```
+
+See [Configuration — Demo mode](Configuration#demo-mode) for full details.
+
 ## Running Home Assistant locally
 
 Two modes are available, each as a **VS Code task** (Ctrl+Shift+P → "Run Task") and a **launch configuration** (Ctrl+Shift+D, then F5 to attach the debugger).

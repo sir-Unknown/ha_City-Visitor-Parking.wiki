@@ -11,6 +11,19 @@
 
 Add the integration multiple times if you want multiple permits.
 
+## Demo mode
+
+To try the integration without a real parking account, enable demo mode in `configuration.yaml`:
+
+```yaml
+city_visitor_parking:
+  demo: true
+```
+
+Restart Home Assistant, then add the integration as usual. Three demo municipalities appear in the dropdown — **Den Haag Demo**, **Eindhoven Demo**, and **Groningen Demo**. They return fixed data and accept any username and password.
+
+Demo mode is off by default. Remove the option (or set it to `false`) to hide the demo entries again.
+
 ## Reauthentication
 
 If sign-in expires or fails:
