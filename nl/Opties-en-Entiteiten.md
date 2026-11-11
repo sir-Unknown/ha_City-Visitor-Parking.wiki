@@ -25,6 +25,8 @@ Typische sensoren:
 
 Entiteiten worden gegroepeerd op één apparaat per entry.
 
+Als een update bij de gemeente mislukt, worden alle entiteiten van die entry **niet beschikbaar** tot de volgende geslaagde update. Ze blijven dus niet de laatst bekende waarden tonen. Gebruik in automatiseringen `not_from: unavailable` bij statustriggers om deze overgangen te negeren.
+
 ### Entiteitenoverzicht
 
 Entiteiten zijn zichtbaar op de apparaatpagina in **Instellingen → Apparaten & diensten**.

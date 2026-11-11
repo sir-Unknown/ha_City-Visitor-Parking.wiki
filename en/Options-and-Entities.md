@@ -25,6 +25,8 @@ Typical sensors:
 
 Entities are created per config entry and grouped on one device per entry.
 
+When an update from the municipality fails, all entities of that entry become **unavailable** until the next successful update. They do not keep showing the last known values. In automations, use `not_from: unavailable` on state triggers to ignore these transitions.
+
 ### Entity overview
 
 Entities are visible on the device page in **Settings → Devices & services**.

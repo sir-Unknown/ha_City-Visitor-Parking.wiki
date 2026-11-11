@@ -4,6 +4,10 @@
 
 Reauthenticate via **Settings -> Devices & services -> City Visitor Parking**.
 
+## Sensors are unavailable
+
+The last update from the municipality failed. The integration signs in again by itself when a session has expired, at most once every 15 minutes, so a short outage usually recovers without action. If the sensors stay unavailable, check the next sections and enable debug logging.
+
 ## Cannot connect
 
 - Check network connectivity

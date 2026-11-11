@@ -4,6 +4,10 @@
 
 Herautenticeer via **Instellingen -> Apparaten & diensten -> City Visitor Parking**.
 
+## Sensoren zijn niet beschikbaar
+
+De laatste update bij de gemeente is mislukt. De integratie meldt zich zelf opnieuw aan als een sessie is verlopen, hooguit één keer per 15 minuten, dus een korte storing herstelt meestal vanzelf. Blijven de sensoren niet beschikbaar, bekijk dan de volgende secties en schakel foutopsporing via het logboek in.
+
 ## Kan geen verbinding maken
 
 - Controleer de netwerkverbinding.

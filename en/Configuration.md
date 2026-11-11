@@ -26,7 +26,9 @@ Demo mode is off by default. Remove the option (or set it to `false`) to hide th
 
 ## Reauthentication
 
-If sign-in expires or fails:
+An expired session is renewed automatically. Home Assistant asks for reauthentication when the municipality rejects the stored credentials, for example after a password change. If the municipality reports errors in another way, this takes about 15 minutes.
+
+To update credentials:
 
 1. Open **Settings -> Devices & services**.
 2. Open your **City Visitor Parking** entry.

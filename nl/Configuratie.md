@@ -26,7 +26,9 @@ Demomodus is standaard uitgeschakeld. Verwijder de optie (of stel deze in op `fa
 
 ## Herautenticatie
 
-Als het aanmelden verloopt of mislukt:
+Een verlopen sessie wordt automatisch vernieuwd. Home Assistant vraagt om herautenticatie als de gemeente de opgeslagen inloggegevens weigert, bijvoorbeeld na een wachtwoordwijziging. Meldt de gemeente fouten op een andere manier, dan duurt dat ongeveer 15 minuten.
+
+Inloggegevens bijwerken:
 
 1. Open **Instellingen -> Apparaten & diensten**.
 2. Open jouw **City Visitor Parking**-entry.
