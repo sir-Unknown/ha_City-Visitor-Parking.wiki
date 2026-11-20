@@ -20,8 +20,21 @@ trigger:
     to: free
 condition: []
 action:
-  - service: city_visitor_parking.end_reservation
+  # Get the reservations of the permit, then end the ones that have started.
+  - service: city_visitor_parking.list_reservations
     data:
-      license_plate: YOUR_LICENSE_PLATE
+      device_id: YOUR_DEVICE_ID
+    response_variable: result
+  - repeat:
+      for_each: "{{ result.reservations }}"
+      sequence:
+        - if:
+            - condition: template
+              value_template: "{{ as_datetime(repeat.item.start_time) <= now() }}"
+          then:
+            - service: city_visitor_parking.end_reservation
+              data:
+                device_id: YOUR_DEVICE_ID
+                reservation_id: "{{ repeat.item.reservation_id }}"
 mode: single
 ```

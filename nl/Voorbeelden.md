@@ -20,8 +20,21 @@ trigger:
     to: free
 condition: []
 action:
-  - service: city_visitor_parking.end_reservation
+  # Haal de reserveringen van de vergunning op en beëindig de reserveringen die al zijn gestart.
+  - service: city_visitor_parking.list_reservations
     data:
-      license_plate: JOUW_KENTEKEN
+      device_id: JOUW_APPARAAT_ID
+    response_variable: result
+  - repeat:
+      for_each: "{{ result.reservations }}"
+      sequence:
+        - if:
+            - condition: template
+              value_template: "{{ as_datetime(repeat.item.start_time) <= now() }}"
+          then:
+            - service: city_visitor_parking.end_reservation
+              data:
+                device_id: JOUW_APPARAAT_ID
+                reservation_id: "{{ repeat.item.reservation_id }}"
 mode: single
 ```

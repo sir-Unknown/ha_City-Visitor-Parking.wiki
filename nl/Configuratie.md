@@ -20,7 +20,7 @@ city_visitor_parking:
   demo: true
 ```
 
-Herstart Home Assistant en voeg de integratie daarna toe zoals gewoonlijk. Drie demogemeenten verschijnen in het keuzemenu — **Den Haag Demo**, **Eindhoven Demo** en **Groningen Demo**. Ze geven vaste gegevens terug en accepteren elke gebruikersnaam en elk wachtwoord.
+Herstart Home Assistant en voeg de integratie daarna toe zoals gewoonlijk. Vier demogemeenten verschijnen in het keuzemenu — **Den Haag Demo**, **Eindhoven Demo**, **Groningen Demo** en **Rotterdam Demo**. Ze geven vaste gegevens terug en accepteren elke gebruikersnaam en elk wachtwoord. De vergunning van Rotterdam Demo heeft meerdere parkeergebieden, elk met eigen betaalde tijden, zodat je de keuze van het parkeergebied en de sensoren per parkeergebied kunt uitproberen.
 
 Demomodus is standaard uitgeschakeld. Verwijder de optie (of stel deze in op `false`) om de demo-entries weer te verbergen.
 

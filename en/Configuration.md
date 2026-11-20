@@ -20,7 +20,7 @@ city_visitor_parking:
   demo: true
 ```
 
-Restart Home Assistant, then add the integration as usual. Three demo municipalities appear in the dropdown — **Den Haag Demo**, **Eindhoven Demo**, and **Groningen Demo**. They return fixed data and accept any username and password.
+Restart Home Assistant, then add the integration as usual. Four demo municipalities appear in the dropdown — **Den Haag Demo**, **Eindhoven Demo**, **Groningen Demo**, and **Rotterdam Demo**. They return fixed data and accept any username and password. The Rotterdam Demo permit has several parking areas, each with its own paid hours, so you can try the parking area picker and the per-parking-area sensors.
 
 Demo mode is off by default. Remove the option (or set it to `false`) to hide the demo entries again.
 
