@@ -8,7 +8,7 @@ Option 1:
 
 Option 2:
 
-- Build an automation based on the `permit_zone_availability` sensor.
+- Build an automation based on the **Paid parking** sensor, which changes to `free` when parking becomes free.
 
 ## Skeleton automation
 

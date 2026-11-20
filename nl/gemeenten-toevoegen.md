@@ -10,7 +10,7 @@ Ondersteuning voor een gemeente is verdeeld over twee repositories:
 
 | Repository | Inhoud |
 |---|---|
-| [pyCityVisitorParking](https://github.com/sir-Unknown/pyCityVisitorParking) | Provider-implementaties — één per parkeersysteem (DVS Portal, 2park, Den Haag, …) |
+| [pyCityVisitorParking](https://github.com/sir-Unknown/pyCityVisitorParking) | Provider-implementaties — één per parkeersysteem (DVS Portal, 2park, Den Haag, Rotterdam, …) |
 | [ha_City-Visitor-Parking](https://github.com/sir-Unknown/ha_City-Visitor-Parking) | `providers.yaml` — koppelt elke gemeente aan een provider en de bijbehorende URLs |
 
 Een nieuwe gemeente toevoegen vereist meestal alleen een wijziging in **`providers.yaml`** in de HA-integratie repository. Een nieuwe provider-implementatie in de bibliotheek is alleen nodig als de gemeente een parkeersysteem gebruikt dat nog niet ondersteund wordt.
@@ -23,6 +23,7 @@ Open de parkeerportal van de gemeente en noteer de URL. De URL bepaalt welke pro
 |---|---|---|
 | Bevat `/DVSPortal/` of `/DVSWebAPI/` | `dvsportal` | `parkeren.nijmegen.nl`, `parkeren.leiden.nl` |
 | `mijn.2park.nl` | `2park` | `mijn.2park.nl` |
+| `bezoek.rotterdam.nl` | `rotterdam` | `bezoek.rotterdam.nl` |
 | Anders | Nieuwe provider nodig | `parkerendenhaag.denhaag.nl` |
 
 Log in op de portal en open het netwerktabblad van de browser om dit te bevestigen. DVS Portal-aanroepen gaan naar `/DVSWebAPI/api/…` of `/DVSPortal/api/…`. 2park-aanroepen gaan naar `/gsmpark-app-www/json/…`.
@@ -131,6 +132,8 @@ De `<provider_id>` moet kleine letters bevatten en overeenkomen met het `id`-vel
 
 Stel `favorite_update_fields` in op `[]` als de provider het bijwerken van favorieten niet ondersteunt. Stel `reservation_update_fields` in op `[]` als het bijwerken van reserveringen niet ondersteund wordt.
 
+Moet er voor een reservering eerst iets gekozen worden (bijvoorbeeld een zone of parkeerautomaat), voeg dan `"reservation_target_selection"` toe aan de capabilities: `"list"` als de gebruiker een van de targets uit `list_reservation_targets()` kiest, of `"free_input"` als die lijst alleen suggesties bevat en de provider ook andere ID's accepteert die hij zelf kan herleiden. Laat het weg als er niets te kiezen is. De integratie toont deze reserveringstargets als parkeergebieden.
+
 **`__init__.py`** — exporteer de providerklasse:
 
 ```python
@@ -147,8 +150,10 @@ Belangrijke implementatieregels (zie ook `src/pycityvisitorparking/provider/READ
 - Bouw request-URLs met `base_url + api_uri` via `BaseProvider._build_url()`. Hardcode geen URLs in de providercode.
 - Geef alle tijdstempels terug als UTC ISO 8601-strings eindigend op `Z` (zonder microseconden).
 - Normaliseer elk kenteken met `normalize_license_plate()`. Gooi `ValidationError` voor lege of ongeldige kentekens.
-- Zet alle responses om naar de publieke dataclasses: `Permit`, `Reservation`, `Favorite`, `ZoneValidityBlock`.
-- Neem alleen betaalde vensters op in `Permit.zone_validity` met `filter_chargeable_zone_validity()`.
+- Zet alle responses om naar de publieke dataclasses: `Permit`, `Reservation`, `Favorite`, `PaidHoursBlock` en `ReservationTarget`.
+- Neem alleen betaalde vensters op in `Permit.paid_hours` met `filter_paid_hours()`. Elk `ReservationTarget` heeft eigen `paid_hours`.
+- Implementeer voor providers met reserveringstargets `list_reservation_targets()` (standaardtarget eerst, lege lijst als er niets te kiezen is), valideer `reservation_target_id` in `start_reservation` met `_validate_reservation_target_id()` en geef het geboekte target terug als `Reservation.reservation_target_id`.
+- Behandel een `start_time` van `start_reservation` op of vóór nu als "nu starten": start nu, zonder aanlooptijd, met `self._start_not_before_now(start, whole_minute=...)` (`True` als de backend met hele minuten werkt), en stuur een latere start ongewijzigd door. Een backend die de start weigert, moet `ProviderError` met `error_code=ErrorCode.PROVIDER_REJECTED` gooien en mag nooit stil falen.
 - Gebruik de geïnjecteerde `aiohttp.ClientSession`. Doe nooit netwerkverzoeken bij import.
 - Vertaal alle netwerk- en HTTP-fouten naar bibliotheekexcepties. Laat nooit ruwe `aiohttp`-excepties doorlekken.
 
@@ -208,7 +213,8 @@ PYTHONPATH=src PROVIDER_ID=dvsportal BASE_URL=https://parkeren.<gemeente>.nl \
 - [ ] Geen netwerkverzoeken of bijwerkingen bij import.
 - [ ] Alle tijdstempels zijn UTC ISO 8601 met `Z` en zonder microseconden.
 - [ ] Kentekens genormaliseerd met `normalize_license_plate()`; `ValidationError` gegooid voor ongeldige kentekens.
-- [ ] Alleen betaalde vensters in `Permit.zone_validity`.
+- [ ] Alleen betaalde vensters in `Permit.paid_hours`.
+- [ ] `start_reservation` volgt de regel "nu starten".
 - [ ] Fouten omgezet naar bibliotheekexcepties; geen ruwe `aiohttp`-excepties doorgelekt.
 - [ ] Tests toegevoegd (geen live aanroepen); `pytest` slaagt.
 - [ ] Provider `README.md` beschrijft inloggegevens, operaties, beperkingen en mapping-notities.

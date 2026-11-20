@@ -52,6 +52,7 @@ Ondersteunde providers zijn gedefinieerd in `custom_components/city_visitor_park
 - Oldenzaal
 - Rijswijk
 - Roermond
+- Rotterdam
 - Schouwen-Duiveland
 - Sittard-Geleen
 - Smallingerland

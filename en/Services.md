@@ -30,8 +30,33 @@ sequence:
       license_plate: YOUR_LICENSE_PLATE
       start_time: "2026-03-26T10:00:00+00:00"
       end_time: "2026-03-26T12:00:00+00:00"
+    response_variable: reservation
 mode: single
 ```
+
+Times without a time zone offset use the Home Assistant time zone.
+
+- **Start now:** a `start_time` at or before the current time starts the reservation now. DVS Portal, 2park and Rotterdam start at the current minute; The Hague starts at the current time.
+- **Parking area:** for a permit with several parking areas, the optional `parking_area_id` selects the parking area. Leave it out to use the default parking area from the [options](Options-and-Entities). An ID that does not belong to the permit is refused. Find the IDs in the `parking_areas` list of `get_status`.
+- **Check before retry:** after an error that leaves the outcome unknown (for example a network error or a time-out), the integration checks the provider's reservations first. If the reservation was booked, the action succeeds. Only if nothing was booked does it try again, after 2 seconds and then after 5 seconds, so 3 attempts at most. If the check itself fails, the result is unknown and there is no retry. A refusal by the provider, invalid input or a sign-in failure is never retried.
+
+The action returns the reservation as the provider confirmed it:
+
+```yaml
+reservation_id: "YOUR_RESERVATION_ID"
+start_time: "2026-03-26T10:00:00+00:00"
+end_time: "2026-03-26T12:00:00+00:00"
+status: planned  # active when the reservation has already started
+attempts: 1
+```
+
+Possible errors:
+
+- *The provider refused to start the reservation*, with the provider's reason when it gives one.
+- *The reservation was not started after 3 attempts.*
+- *It is unknown whether the reservation was started.* Check the municipality's parking app or website before you try again.
+
+See [Troubleshooting](Troubleshooting#reservation-does-not-start) for what to do.
 
 ## Example: end reservation
 
@@ -49,5 +74,5 @@ mode: single
 
 - `list_favorites` returns raw license plates.
 - `list_reservations` can return raw license plates and additional details when available.
-- `get_status` returns the current chargeable/free state plus effective and provider windows.
+- `get_status` returns the current paid/free state (`state` and `is_paid_now`) plus the effective and provider windows and the provider's paid hours (`paid_hours`). These top-level fields describe the default parking area. For a permit with parking areas, `parking_areas` lists each parking area (default first) with its `parking_area_id`, `name`, state and windows; it is empty for permits without parking areas.
 - `get_entry_info` returns non-sensitive metadata about the configured permit.

@@ -30,8 +30,33 @@ sequence:
       license_plate: JOUW_KENTEKEN
       start_time: "2026-03-26T10:00:00+00:00"
       end_time: "2026-03-26T12:00:00+00:00"
+    response_variable: reservering
 mode: single
 ```
+
+Tijden zonder tijdzone-offset gebruiken de tijdzone van Home Assistant.
+
+- **Nu starten:** een `start_time` op of vóór het huidige tijdstip start de reservering nu. DVS Portal, 2park en Rotterdam starten op de huidige minuut; Den Haag start op het huidige tijdstip.
+- **Parkeergebied:** bij een vergunning met meerdere parkeergebieden kies je met het optionele `parking_area_id` het parkeergebied. Laat je het weg, dan wordt het standaard parkeergebied uit de [opties](Opties-en-Entiteiten) gebruikt. Een ID dat niet bij de vergunning hoort, wordt geweigerd. De ID's staan in de lijst `parking_areas` van `get_status`.
+- **Eerst controleren, dan opnieuw proberen:** na een fout waarbij de uitkomst onbekend is (bijvoorbeeld een netwerkfout of time-out) controleert de integratie eerst de reserveringen bij de aanbieder. Is de reservering geboekt, dan slaagt de actie. Alleen als er niets is geboekt, probeert ze het opnieuw, na 2 seconden en daarna na 5 seconden, dus hooguit 3 pogingen. Mislukt de controle zelf, dan is de uitkomst onbekend en volgt er geen nieuwe poging. Een weigering door de aanbieder, ongeldige invoer of een mislukte aanmelding wordt nooit opnieuw geprobeerd.
+
+De actie geeft de reservering terug zoals de aanbieder die heeft bevestigd:
+
+```yaml
+reservation_id: "JOUW_RESERVERING_ID"
+start_time: "2026-03-26T10:00:00+00:00"
+end_time: "2026-03-26T12:00:00+00:00"
+status: planned  # active als de reservering al is gestart
+attempts: 1
+```
+
+Mogelijke fouten:
+
+- *De aanbieder heeft het starten van de reservering geweigerd*, met de reden van de aanbieder als die er een geeft.
+- *De reservering is na 3 pogingen niet gestart.*
+- *Het is onbekend of de reservering is gestart.* Controleer de parkeerapp of -website van de gemeente voordat je het opnieuw probeert.
+
+Zie [Probleemoplossing](Probleemoplossing#reservering-start-niet) voor wat je kunt doen.
 
 ## Voorbeeld: reservering beëindigen
 
@@ -49,5 +74,5 @@ mode: single
 
 - `list_favorites` geeft ruwe kentekens terug.
 - `list_reservations` kan ruwe kentekens en aanvullende details teruggeven indien beschikbaar.
-- `get_status` geeft de huidige betaalde/gratis status terug, plus de effectieve en provider-vensters.
+- `get_status` geeft de huidige betaalde/gratis status terug (`state` en `is_paid_now`), plus de effectieve en provider-vensters en de betaalde tijden van de provider (`paid_hours`). Deze velden op het hoogste niveau beschrijven het standaard parkeergebied. Bij een vergunning met parkeergebieden bevat `parking_areas` elk parkeergebied (standaard eerst) met `parking_area_id`, `name`, status en vensters; bij vergunningen zonder parkeergebieden is de lijst leeg.
 - `get_entry_info` geeft niet-gevoelige metadata over de geconfigureerde vergunning terug.

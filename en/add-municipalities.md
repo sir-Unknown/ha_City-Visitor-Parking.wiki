@@ -10,7 +10,7 @@ Support for a municipality is split across two repositories:
 
 | Repository | What it contains |
 |---|---|
-| [pyCityVisitorParking](https://github.com/sir-Unknown/pyCityVisitorParking) | Provider implementations — one per parking system (DVS Portal, 2park, The Hague, …) |
+| [pyCityVisitorParking](https://github.com/sir-Unknown/pyCityVisitorParking) | Provider implementations — one per parking system (DVS Portal, 2park, The Hague, Rotterdam, …) |
 | [ha_City-Visitor-Parking](https://github.com/sir-Unknown/ha_City-Visitor-Parking) | `providers.yaml` — maps each municipality to a provider and its URLs |
 
 Adding a new municipality usually only requires a change to **`providers.yaml`** in the HA integration repository. A new provider implementation in the library is only needed when the municipality uses a parking system that is not yet supported.
@@ -23,6 +23,7 @@ Open the municipality's parking portal and note the URL. The URL determines whic
 |---|---|---|
 | Contains `/DVSPortal/` or `/DVSWebAPI/` | `dvsportal` | `parkeren.nijmegen.nl`, `parkeren.leiden.nl` |
 | `mijn.2park.nl` | `2park` | `mijn.2park.nl` |
+| `bezoek.rotterdam.nl` | `rotterdam` | `bezoek.rotterdam.nl` |
 | Other | New provider needed | `parkerendenhaag.denhaag.nl` |
 
 To confirm, log in to the portal and open the browser's network tab. DVS Portal calls go to `/DVSWebAPI/api/…` or `/DVSPortal/api/…`. 2park calls go to `/gsmpark-app-www/json/…`.
@@ -131,6 +132,8 @@ The `<provider_id>` must be lowercase and match the `id` field in `manifest.json
 
 Set `favorite_update_fields` to `[]` if the provider does not support updating favorites. Set `reservation_update_fields` to `[]` if reservation updates are not supported.
 
+If a reservation needs a choice first (for example a zone or a parking machine), add `"reservation_target_selection"` to the capabilities: `"list"` when the user picks one of the targets from `list_reservation_targets()`, or `"free_input"` when that list only holds suggestions and the provider also accepts other IDs it can resolve. Leave it out when there is nothing to choose. The integration shows these reservation targets as parking areas.
+
 **`__init__.py`** — export the provider class:
 
 ```python
@@ -147,8 +150,10 @@ Key implementation rules (see also `src/pycityvisitorparking/provider/README.md`
 - Build request URLs with `base_url + api_uri` via `BaseProvider._build_url()`. Do not hardcode URLs in provider code.
 - Return all timestamps as UTC ISO 8601 strings ending in `Z` (no microseconds).
 - Normalize every license plate with `normalize_license_plate()`. Raise `ValidationError` for empty or invalid plates.
-- Map all responses into the public dataclasses: `Permit`, `Reservation`, `Favorite`, `ZoneValidityBlock`.
-- Include only chargeable windows in `Permit.zone_validity` using `filter_chargeable_zone_validity()`.
+- Map all responses into the public dataclasses: `Permit`, `Reservation`, `Favorite`, `PaidHoursBlock`, and `ReservationTarget`.
+- Include only paid windows in `Permit.paid_hours` using `filter_paid_hours()`. Each `ReservationTarget` has its own `paid_hours`.
+- For providers with reservation targets, implement `list_reservation_targets()` (default target first, empty list when there is nothing to choose), validate `reservation_target_id` in `start_reservation` with `_validate_reservation_target_id()`, and return the booked target as `Reservation.reservation_target_id`.
+- Treat a `start_reservation` `start_time` at or before now as "start now": start now, without a lead, with `self._start_not_before_now(start, whole_minute=...)` (`True` when the backend works with whole minutes), and send a later start unchanged. A backend that rejects the start must raise `ProviderError` with `error_code=ErrorCode.PROVIDER_REJECTED`, never fail silently.
 - Use the injected `aiohttp.ClientSession`. Never make network calls at import time.
 - Translate all network and HTTP errors into library exceptions. Never let raw `aiohttp` exceptions propagate.
 
@@ -208,7 +213,8 @@ PYTHONPATH=src PROVIDER_ID=dvsportal BASE_URL=https://parkeren.<municipality>.nl
 - [ ] No network calls or side effects at import time.
 - [ ] All timestamps are UTC ISO 8601 with `Z` and no microseconds.
 - [ ] License plates normalized with `normalize_license_plate()`; `ValidationError` raised for invalid plates.
-- [ ] Only chargeable windows in `Permit.zone_validity`.
+- [ ] Only paid windows in `Permit.paid_hours`.
+- [ ] `start_reservation` follows the "start now" rule.
 - [ ] Errors mapped to library exceptions; no raw `aiohttp` exceptions leaked.
 - [ ] Tests added (no live calls); `pytest` passes.
 - [ ] Provider `README.md` describes credentials, operations, limitations, and mapping notes.

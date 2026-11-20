@@ -8,7 +8,7 @@ Optie 1:
 
 Optie 2:
 
-- Maak een automatisering op basis van de `permit_zone_availability`-sensor.
+- Maak een automatisering op basis van de sensor **Betaald parkeren**, die naar `free` gaat als parkeren gratis wordt.
 
 ## Basis-automatisering
 

@@ -17,6 +17,24 @@ The last update from the municipality failed. The integration signs in again by 
 
 Confirm your account has an active visitor parking permit.
 
+## Reservation does not start
+
+`start_reservation` and the card can report:
+
+- **The provider refused to start the reservation** (sometimes with the provider's reason). The municipality did not book it and the integration does not retry. Fix the cause and try again.
+- **The reservation was not started after N attempts.** Nothing was booked; the integration checked before each new attempt. Check the municipality's parking app or website, then try again later.
+- **It is unknown whether the reservation was started.** The integration could not check the reservations after an error. Check the municipality's parking app or website before you try again, so you do not book twice.
+
+See [Services](Services#example-start-reservation) for how the check and retry work.
+
+## Repair issue "Paid parking values renamed"
+
+This issue appears once after the upgrade to v0.6.0. Update automations, scripts and templates that use `chargeable`, `is_chargeable_now` or `zone_validity`, then ignore the issue. See [Upgrading to v0.6.0](Options-and-Entities#upgrading-to-v060).
+
+## Entity IDs are too long
+
+Each permit gets one device named `{municipality} - {permit ID}`, and its entity IDs start with that name. Some municipalities, such as Rotterdam, use long permit IDs. For shorter entity IDs, rename the device under **Settings** → **Devices & services** → **Devices** and let Home Assistant rename the entity IDs as well. Then update automations and dashboards that use the old entity IDs.
+
 ## Enable debug logging
 
 Log all City Visitor Parking activity (integration + providers):
@@ -46,6 +64,7 @@ Available provider logger names:
 | The Hague | `pycityvisitorparking.provider.the_hague` |
 | 2park | `pycityvisitorparking.provider.2park` |
 | DVSportal | `pycityvisitorparking.provider.dvsportal` |
+| Rotterdam | `pycityvisitorparking.provider.rotterdam` |
 
 ## When opening an issue
 
@@ -56,4 +75,4 @@ Include:
 - Municipality and permit type (no credentials)
 - Steps to reproduce and expected result
 - Relevant debug log excerpt
-- Diagnostics (redacted)
+- Diagnostics (redacted; they include the time of the last successful update)

@@ -52,6 +52,7 @@ Supported providers are defined in `custom_components/city_visitor_parking/provi
 - Oldenzaal
 - Rijswijk
 - Roermond
+- Rotterdam
 - Schouwen-Duiveland
 - Sittard-Geleen
 - Smallingerland

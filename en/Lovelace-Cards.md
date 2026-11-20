@@ -19,6 +19,10 @@ The card supports two display modes, selectable in the visual editor or via YAML
 
 Use this mode to fill in a permit, visitor name, licence plate, and time window, then start a reservation.
 
+For a permit with two or more parking areas, the form also shows a **Parking area** picker with the paid hours of the chosen parking area. The default parking area from the [integration options](Options-and-Entities) is preselected. Turn off **Show parking area** (`show_parking_area: false`) to hide the picker; the card then always uses the default parking area.
+
+After a successful start the card shows "Your reservation started and runs until …" or, for a later start, "Your reservation is planned from … to …".
+
 ![Card configuration – start reservation](screenshots/kaartconfiguratie-reservering-starten.png)
 
 The form before any reservation is active:
@@ -54,6 +58,7 @@ Use this mode to show only the list of running reservations, without the booking
 - `show_favorites`
 - `show_start_time`
 - `show_end_time`
+- `show_parking_area` (default `true`)
 
 ## YAML dashboards resource
 
