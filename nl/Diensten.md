@@ -58,6 +58,32 @@ Mogelijke fouten:
 
 Zie [Probleemoplossing](Probleemoplossing#reservering-start-niet) voor wat je kunt doen.
 
+## Voorbeeld: reservering wijzigen
+
+```yaml
+alias: Bezoekersparkeren verlengen
+sequence:
+  - service: city_visitor_parking.update_reservation
+    data:
+      device_id: JOUW_APPARAAT_ID
+      reservation_id: JOUW_RESERVERING_ID
+      end_time: "2026-03-26T14:00:00+00:00"
+    response_variable: reservering
+mode: single
+```
+
+- **Tijden:** een nieuwe `start_time` of `end_time` wordt in de reservering zelf gewijzigd als de aanbieder dat ondersteunt. Welke velden een aanbieder kan wijzigen, verschilt; kan dat niet, dan wordt de reservering vervangen zoals hieronder.
+- **Kenteken:** een ander `license_plate` vervangt de reservering. Er start een nieuwe reservering in hetzelfde parkeergebied, daarna wordt de oude beëindigd. Tijden die je weglaat, worden van de oude reservering overgenomen. Weigert de aanbieder de nieuwe reservering, dan blijft de oude staan. Het huidige kenteken telt niet als wijziging.
+- **Eén reservering tegelijk:** een vergunning die maar één reservering tegelijk toestaat, of waarvan het saldo niet voor beide genoeg is, weigert de nieuwe reservering. Beëindig de reservering dan en start een nieuwe.
+
+De actie geeft de reservering terug zoals `start_reservation` dat doet (zonder `attempts`). Na een vervanging is `reservation_id` die van de nieuwe reservering.
+
+Mogelijke fouten:
+
+- *De reservering staat niet in de laatste gegevens van de provider*: geef de starttijd, eindtijd en het kenteken zelf op, of controleer de reservering-ID.
+- *De reservering met het nieuwe kenteken is gestart, maar de oude reservering kon niet worden beëindigd.* Beëindig de oude zelf.
+- *De oude reservering is beëindigd, maar de nieuwe reservering is niet bevestigd.* Controleer de parkeerapp of -website van de gemeente voordat je die opnieuw start.
+
 ## Voorbeeld: reservering beëindigen
 
 ```yaml

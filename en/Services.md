@@ -58,6 +58,32 @@ Possible errors:
 
 See [Troubleshooting](Troubleshooting#reservation-does-not-start) for what to do.
 
+## Example: update reservation
+
+```yaml
+alias: Extend visitor parking
+sequence:
+  - service: city_visitor_parking.update_reservation
+    data:
+      device_id: YOUR_DEVICE_ID
+      reservation_id: YOUR_RESERVATION_ID
+      end_time: "2026-03-26T14:00:00+00:00"
+    response_variable: reservation
+mode: single
+```
+
+- **Times:** a new `start_time` or `end_time` is changed in place when the provider supports it. Which fields a provider can change differs; when it cannot, the reservation is replaced as below.
+- **License plate:** a different `license_plate` replaces the reservation. A new reservation is started in the same parking area, then the old one is ended. Times you leave out are taken from the old reservation. If the new reservation is refused, the old one stays. The current license plate counts as no change.
+- **One reservation at a time:** a permit that allows only one reservation at a time, or whose balance does not cover both, refuses the new reservation. End the reservation and start a new one instead.
+
+The action returns the reservation like `start_reservation` does (without `attempts`). After a replacement, `reservation_id` is the new one.
+
+Possible errors:
+
+- *The reservation is not in the latest data from the provider*: provide the start time, end time, and license plate yourself, or check the reservation ID.
+- *The reservation with the new license plate was started, but the old reservation could not be ended.* End the old one yourself.
+- *The old reservation was ended, but the new reservation was not confirmed.* Check the municipality's parking app or website before you start it again.
+
 ## Example: end reservation
 
 ```yaml
